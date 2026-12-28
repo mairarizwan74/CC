@@ -1,0 +1,29 @@
+# Terraform files
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# Sensitive variables
+terraform.tfvars
+*.auto.tfvars
+
+# Credentials and private keys
+*.pem
+*.key
+.env
+
+# Override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# OS files
+.DS_Store
+Thumbs.db
+*.tfvars
+*.tfvars.json
+outputs.json

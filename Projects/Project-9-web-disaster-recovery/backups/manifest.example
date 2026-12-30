@@ -1,0 +1,16 @@
+{
+  "manifest_version": 1,
+  "backup_id": "example-backup",
+  "created_at": "YYYY-MM-DDTHH:MM:SSZ",
+  "application_version": "v1.0",
+  "files": [
+    {
+      "path": "index.html",
+      "sha256": "REPLACE_WITH_ACTUAL_SHA256"
+    },
+    {
+      "path": "nginx.conf",
+      "sha256": "REPLACE_WITH_ACTUAL_SHA256"
+    }
+  ]
+}

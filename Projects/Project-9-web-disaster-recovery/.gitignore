@@ -8,3 +8,17 @@ terraform.tfvars
 .aws/
 .env
 __pycache__/
+*.tfplan
+*.tfplan.*
+
+# Generated backup and temporary files
+backups/archives/*
+backups/validation/*
+backups/recovery-metrics.log
+backups/manifest.sha256
+
+# Old documentation backup
+README.md.old
+
+# Local Ansible inventory containing live infrastructure details
+ansible/inventory.ini

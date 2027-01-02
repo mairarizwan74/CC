@@ -1,0 +1,7 @@
+---
+- name: Configure Project 9 Nginx infrastructure
+  hosts: all
+  become: true
+
+  roles:
+    - web

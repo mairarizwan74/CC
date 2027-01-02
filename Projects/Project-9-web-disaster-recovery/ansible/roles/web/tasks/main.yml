@@ -1,0 +1,55 @@
+---
+- name: Update apt package cache
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Install Nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+
+- name: Create application version directory
+  ansible.builtin.file:
+    path: /var/www/html
+    state: directory
+    owner: www-data
+    group: www-data
+    mode: '0755'
+  when: "'backends' in group_names"
+
+- name: Deploy versioned application page
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../../app/index.html"
+    dest: /var/www/html/index.html
+    owner: www-data
+    group: www-data
+    mode: '0644'
+  when: "'backends' in group_names"
+  notify: Restart Nginx
+
+- name: Configure backend Nginx site
+  ansible.builtin.template:
+    src: backend.conf.j2
+    dest: /etc/nginx/sites-available/default
+    owner: root
+    group: root
+    mode: '0644'
+  when: "'backends' in group_names"
+  notify: Restart Nginx
+
+- name: Configure gateway Nginx site
+  ansible.builtin.template:
+    src: gateway.conf.j2
+    dest: /etc/nginx/sites-available/default
+    owner: root
+    group: root
+    mode: '0644'
+  when: "'gateway' in group_names"
+  notify: Restart Nginx
+
+- name: Ensure Nginx is enabled and running
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true

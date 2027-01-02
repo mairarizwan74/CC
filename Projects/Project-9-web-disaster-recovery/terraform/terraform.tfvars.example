@@ -1,0 +1,12 @@
+aws_region        = "YOUR_AWS_REGION"
+availability_zone = "YOUR_AWS_AVAILABILITY_ZONE"
+admin_cidr        = "YOUR_PUBLIC_IP/32"
+
+project_name = "project9"
+
+bucket_name = "project9-backup-REPLACE-WITH-UNIQUE-SUFFIX"
+
+key_name        = "project9-ssh-key"
+public_key_path = "/home/YOUR_UBUNTU_USERNAME/.ssh/project9_aws.pub"
+
+instance_type = "t3.micro"

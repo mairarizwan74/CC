@@ -1,0 +1,17 @@
+---
+- name: Require an explicitly selected backup archive
+  ansible.builtin.assert:
+    that:
+      - project9_backup_archive is defined
+      - project9_backup_archive is match("^project9-backup-[0-9]{8}T[0-9]{6}Z[.]tar[.]gz$")
+    fail_msg: "Provide a valid project9_backup_archive filename."
+- name: Execute verified Project 9 restore automation
+  ansible.builtin.command:
+    cmd: "{{ playbook_dir }}/../../scripts/restore.sh {{ project9_backup_archive }}"
+  args:
+    chdir: "{{ playbook_dir }}/../.."
+  register: restore_result
+  changed_when: true
+- name: Display restore result
+  ansible.builtin.debug:
+    var: restore_result.stdout_lines

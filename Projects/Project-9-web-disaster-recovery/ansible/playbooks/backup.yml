@@ -1,0 +1,7 @@
+---
+- name: Run Project 9 backup workflow
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  roles:
+    - backup
